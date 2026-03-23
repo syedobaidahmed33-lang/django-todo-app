@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Tasks{% endblock %}</title>
+    <!-- Load our custom CSS using {% static %} — never hardcode the path -->
+    <link rel="stylesheet" href="{% static 'tasks/styles.css' %}">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="{% url 'tasks:index' %}" class="nav-brand">✅ My Task List</a>
+            <div class="nav-links">
+                <!-- Use namespaced {% url %} tags — no hardcoded URLs -->
+                <a href="{% url 'tasks:index' %}">Home</a>
+                <a href="{% url 'tasks:add' %}">+ Add Task</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Child templates fill in this block with their own content -->
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>My Task App &mdash; built with Django</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "tasks/layout.html" %}
+
+{% block title %}My Tasks{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Your Tasks</h1>
+
+    <!-- Loop over all tasks in the list -->
+    {% for task in tasks %}
+
+        <!-- Show the first task with a welcome style -->
+        {% if forloop.first %}
+        <ul class="task-list">
+        {% endif %}
+
+            <li class="task-item priority-{{ task.priority }}">
+                <span class="task-title">{{ task.title }}</span>
+                <span class="badge badge-{{ task.priority }}">{{ task.priority }}</span>
+
+                <!-- Delete button — POST form to avoid accidental deletes via GET -->
+                <form method="post" action="{% url 'tasks:delete' forloop.counter0 %}" class="inline-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-delete" title="Delete task">&times;</button>
+                </form>
+            </li>
+
+        {% if forloop.last %}
+        </ul>
+        {% endif %}
+
+    <!-- {% empty %} runs when the tasks list is empty -->
+    {% empty %}
+        <div class="empty-state">
+            <p>You have no tasks yet. <a href="{% url 'tasks:add' %}">Add your first one!</a></p>
+        </div>
+    {% endfor %}
+
+    <a href="{% url 'tasks:add' %}" class="btn-primary">+ Add New Task</a>
+</div>
+{% endblock %}

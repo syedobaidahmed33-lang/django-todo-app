@@ -1,0 +1,35 @@
+{% extends "tasks/layout.html" %}
+
+{% block title %}Add Task{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Add a New Task</h1>
+
+    <!-- POST form — always include {% csrf_token %} for security -->
+    <form method="post" action="{% url 'tasks:add' %}" class="task-form">
+        {% csrf_token %}
+
+        <!-- Render each form field with its label and input -->
+        {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            <!-- Show any validation errors for this field -->
+            {% if field.errors %}
+            <ul class="errorlist">
+                {% for error in field.errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Task</button>
+            <a href="{% url 'tasks:index' %}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
